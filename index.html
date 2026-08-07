@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Strike — Space Shooter 2D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-left">
+                <div id="hud-score">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score-value" class="hud-number">0</span>
+                </div>
+                <div id="hud-combo" class="hidden">
+                    <span class="hud-label">COMBO</span>
+                    <span id="combo-value" class="hud-number">x1</span>
+                </div>
+                <div id="hud-special">
+                    <span class="hud-label">ESPECIAL [Q]</span>
+                    <div id="special-bar"><div id="special-fill"></div></div>
+                    <span id="special-ready" class="hidden">✦ PRONTO!</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div id="hud-wave">
+                    <span class="hud-label">WAVE</span>
+                    <span id="wave-value" class="hud-number">1</span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div id="hud-lives"></div>
+                <div id="hud-powerup" class="hidden">
+                    <span id="powerup-icon">⚡</span>
+                    <div id="powerup-bar"><div id="powerup-fill"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Boss HP Bar -->
+        <div id="boss-hp-container" class="hidden">
+            <span class="boss-name">⚠ BOSS</span>
+            <div id="boss-hp-bar"><div id="boss-hp-fill"></div></div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="screen-start" class="screen">
+            <div class="screen-content">
+                <h1 class="game-title">NOVA<span>STRIKE</span></h1>
+                <p class="game-subtitle">Space Shooter 2D</p>
+                <div class="controls-info">
+                    <p>🎮 WASD / Setas — Mover</p>
+                    <p>🔫 Espaço / Clique — Atirar</p>
+                    <p>💥 Q / Shift — Especial (quando carregado)</p>
+                    <p>⏸ P / Esc — Pausar</p>
+                </div>
+                <button id="btn-start" class="btn-primary">INICIAR MISSÃO</button>
+                <p class="high-score">🏆 Recorde: <span id="high-score-value">0</span></p>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="screen-pause" class="screen hidden">
+            <div class="screen-content">
+                <h2 class="pause-title">⏸ PAUSADO</h2>
+                <button id="btn-resume" class="btn-primary">CONTINUAR</button>
+                <button id="btn-quit" class="btn-secondary">SAIR</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="screen-gameover" class="screen hidden">
+            <div class="screen-content">
+                <h2 class="gameover-title">GAME OVER</h2>
+                <div class="final-stats">
+                    <p>Pontuação: <span id="final-score">0</span></p>
+                    <p>Onda alcançada: <span id="final-wave">1</span></p>
+                    <p>Inimigos destruídos: <span id="final-kills">0</span></p>
+                    <p id="new-record" class="hidden">🎉 NOVO RECORDE!</p>
+                </div>
+                <button id="btn-restart" class="btn-primary">JOGAR NOVAMENTE</button>
+                <button id="btn-menu" class="btn-secondary">MENU</button>
+            </div>
+        </div>
+
+        <!-- Wave Announcement -->
+        <div id="wave-announce" class="hidden">
+            <span id="wave-announce-text">WAVE 1</span>
+        </div>
+    </div>
+
+    <script src="systems.js"></script>
+    <script src="entities.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
